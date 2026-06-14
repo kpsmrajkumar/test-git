@@ -21,7 +21,13 @@ jobs:
       - name: Copy files to httpd path
         run: |
           sudo apt-get install -y apache2
+          sudo systemctl start apache2
           sudo cp -r ./* /var/www/html/
+
+      - name: Verify page on runner
+        run: |
+          sleep 2
+          curl -s http://localhost/index.html
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
